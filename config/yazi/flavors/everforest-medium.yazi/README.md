@@ -13,13 +13,13 @@
 ## 🎨 Installation
 
 ```bash
-ya pkg add Chromium-3-Oxide/everforest-medium
+ya pkg add Timmy0o0/everforest-medium
 ```
 
 Or:
 
 ```bash
-ya pack -a Chromium-3-Oxide/everforest-medium
+ya pack -a Timmy0o0/everforest-medium
 ```
 
 ## ⚙️ Usage

@@ -1,24 +1,24 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "442d908"
-hash = "6fa6a05a81c98dd000fbca3cca6e9682"
+rev = "bebf713"
+hash = "17ebde15c4349f90aedbc45984b98db2"
 
 [[plugin.deps]]
 use = "Rolv-Apneseth/starship"
-rev = "a837101"
-hash = "635b0feb9215772d22020eb0abf0bb34"
+rev = "ea92cf4"
+hash = "9776f378459072b6c2875eae5addc49d"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:git"
-rev = "442d908"
-hash = "6849444b7c2df08eace83f3f86fb55a3"
+rev = "bebf713"
+hash = "347cc6b190eb0c2fd60513cc7ae37412"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
-rev = "442d908"
+rev = "bebf713"
 hash = "187cc58ba7ac3befd49c342129e6f1b6"
 
 [[flavor.deps]]
-use = "Chromium-3-Oxide/everforest-medium"
-rev = "5f9200c"
-hash = "d33fbfce4e5dbc044e289d34fdede65d"
+use = "Timmy0o0/everforest-medium"
+rev = "c315b97"
+hash = "1905511aeb173d1dfc1bec9b2be96638"
