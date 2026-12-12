@@ -12,9 +12,10 @@ alias la="eza -la --icons --git"
 alias tree="eza --tree --icons"
 alias ff="fastfetch"
 
+
 # pnpm
-set -gx PNPM_HOME /Users/timmy/Library/pnpm
-if not string match -q -- "$PNPM_HOME/bin" $PATH
-    set -gx PATH "$PNPM_HOME/bin" $PATH
+set -gx PNPM_HOME '/Users/timmy/Library/pnpm'
+if test "$PATH[1]" != "$PNPM_HOME/bin"
+  set -gx PATH "$PNPM_HOME/bin" $PATH
 end
 # pnpm end
