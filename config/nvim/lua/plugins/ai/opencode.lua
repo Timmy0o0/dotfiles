@@ -1,3 +1,6 @@
+-- stylua: ignore
+if true then return {} end
+
 return {
   "nickjvandyke/opencode.nvim",
   -- Defaults to "main", supporting OpenCode v2.
