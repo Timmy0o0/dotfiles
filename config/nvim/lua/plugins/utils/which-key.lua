@@ -1,3 +1,6 @@
+-- stylua: ignore
+if true then return {} end
+
 return {
   "folke/which-key.nvim",
   opts = function(_, opts)

@@ -1,46 +1,27 @@
 return {
   "nickjvandyke/opencode.nvim",
+  -- Defaults to "main", supporting OpenCode v2.
+  -- Uncomment to pull the latest stable release, supporting OpenCode v1.
+  -- version = "*",
   config = function()
-    vim.o.autoread = true -- Required for `opts.events.reload`
-
-    local opencode_window = "opencode"
-    local opencode_cmd = "opencode --port"
-
-    local function tmux_window_exists()
-      local windows = vim.fn.systemlist({ "tmux", "list-windows", "-F", "#W" })
-      return vim.tbl_contains(windows, opencode_window)
-    end
-
+    ---@type opencode.Opts
     vim.g.opencode_opts = {
-      server = {
-        start = function()
-          if not tmux_window_exists() then
-            vim.fn.system({ "tmux", "new-window", "-d", "-n", opencode_window, opencode_cmd })
-          end
-        end,
-        stop = function()
-          if tmux_window_exists() then
-            vim.fn.system({ "tmux", "kill-window", "-t", opencode_window })
-          end
-        end,
-        toggle = function()
-          if tmux_window_exists() then
-            vim.fn.system({ "tmux", "select-window", "-t", opencode_window })
-          else
-            vim.fn.system({ "tmux", "new-window", "-n", opencode_window, opencode_cmd })
-          end
-        end,
-      },
+      -- Your configuration, if any; goto definition on the type for details
     }
 
-    local opencode = require("opencode")
+    -- Recommended/example keymaps
+    vim.keymap.set({ "n", "x" }, "<C-a>", function()
+      require("opencode").ask("@this: ")
+    end, { desc = "Ask OpenCode…" })
+    vim.keymap.set({ "n", "x" }, "<C-x>", function()
+      require("opencode").select()
+    end, { desc = "Select OpenCode…" })
 
-    vim.keymap.set("n", "<leader>oa", function()
-      opencode.ask("@buffer: ")
-    end, { desc = "Ask AI about current buffer" })
-
-    vim.keymap.set("v", "<leader>oa", function()
-      opencode.ask("@this: ")
-    end, { desc = "Ask AI about selected text" })
+    -- vim.keymap.set({ "n", "x" }, "oa", function()
+    --   return require("opencode").operator("@this")
+    -- end, { desc = "Send range to OpenCode", expr = true })
+    -- vim.keymap.set({ "n" }, "oA", function()
+    --   return require("opencode").operator("@this") .. "_"
+    -- end, { desc = "Send line to OpenCode", expr = true })
   end,
 }
